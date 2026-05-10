@@ -1,6 +1,13 @@
 # CodeAlpha — Credit Scoring Model
 
-Predict creditworthiness using classification on the German Credit Data benchmark from OpenML (`credit-g`). Models include logistic regression, decision trees, and random forest with one-hot encoding for categorical applicant attributes.
+Production-style Streamlit underwriting workspace paired with a reproducible synthetic lending portfolio, engineered ratios, and Random Forest / Logistic Regression pipelines reported with ROC curves and confusion matrices.
+
+## Stack highlights
+
+- Feature engineering: debt-to-income, loan-to-income, liquidity gap.
+- Preprocessing: standardized numerics + one-hot encoded categorical credit tiers.
+- Evaluation artifacts: accuracy, precision, recall, F1, ROC-AUC, ROC JSON for plotting, confusion matrices, sampled correlation heatmap.
+- Dual-tab Streamlit UX (live applicant scoring vs analytics dashboards).
 
 ## Requirements
 
@@ -9,30 +16,36 @@ Predict creditworthiness using classification on the German Credit Data benchmar
 ## Setup
 
 ```bash
+cd CodeAlpha_CreditScoring
 python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Train
+## Train models
 
 ```bash
-python train.py
+python scripts/train_models.py
 ```
 
-First run downloads the dataset via OpenML (network required once). Training prints accuracy, precision, recall, F1, ROC-AUC, and saves fitted pipelines under `artifacts/`.
+Artifacts land in `artifacts/` (`*_pipeline.joblib`, `metrics.json`, `roc_curves.json`, `training_sample.csv`, `feature_manifest.json`).
 
-## Streamlit UI
+## Launch Streamlit
 
 ```bash
 streamlit run app.py
 ```
 
-Pick a trained pipeline, adjust applicant fields (numeric and categorical tabs reflect the German Credit schema), then **Predict credit risk**. The first launch may download OpenML data while building the form.
+Use **Applicant workspace** for predictions (creditworthiness / approval posture language) and **Risk analytics** for metrics and plots.
+
+## Deployment checklist
+
+- Bake training into CI/CD or ship precomputed `artifacts/`.
+- `.streamlit/config.toml` controls UI branding for hosted Streamlit Cloud / container builds.
 
 ## GitHub
 
-Create a repository named `CodeAlpha_CreditScoring`, then:
+Target repository name: `CodeAlpha_CreditScoring`.
 
 ```bash
 git remote add origin https://github.com/<your-user>/CodeAlpha_CreditScoring.git
