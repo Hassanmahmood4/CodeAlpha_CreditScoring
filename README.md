@@ -22,6 +22,14 @@ python train.py
 
 First run downloads the dataset via OpenML (network required once). Training prints accuracy, precision, recall, F1, ROC-AUC, and saves fitted pipelines under `artifacts/`.
 
+## Streamlit UI
+
+```bash
+streamlit run app.py
+```
+
+Pick a trained pipeline, adjust applicant fields (numeric and categorical tabs reflect the German Credit schema), then **Predict credit risk**. The first launch may download OpenML data while building the form.
+
 ## GitHub
 
 Create a repository named `CodeAlpha_CreditScoring`, then:
