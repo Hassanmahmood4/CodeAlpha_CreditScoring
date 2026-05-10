@@ -38,6 +38,16 @@ streamlit run app.py
 
 Use **Applicant workspace** for predictions (creditworthiness / approval posture language) and **Risk analytics** for metrics and plots.
 
+## QA automation
+
+```bash
+pip install -r requirements.txt
+python scripts/train_models.py
+python scripts/smoke_test.py
+```
+
+Matplotlib writes its cache to `.mplconfig/` within the repo (ignored by Git) for portability.
+
 ## Deployment checklist
 
 - Bake training into CI/CD or ship precomputed `artifacts/`.
